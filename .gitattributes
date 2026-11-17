@@ -1,0 +1,2 @@
+# 所有文字檔在版本庫與工作目錄一律使用 LF，避免部署到 Linux 時出錯
+* text=auto eol=lf
