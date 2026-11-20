@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { NavLink } from "./nav-link";
 
 /** 導覽列的連結項目 */
 const navigationItems = [
@@ -15,18 +15,13 @@ const navigationItems = [
  */
 export function NavBar() {
   return (
-    <header className="border-b border-zinc-200 dark:border-zinc-800">
+    <header className="border-b">
       <nav className="mx-auto flex max-w-5xl items-center gap-6 px-4 py-3">
         <span className="font-semibold">公會活躍度</span>
         <ul className="flex gap-4 text-sm">
           {navigationItems.map((item) => (
             <li key={item.href}>
-              <Link
-                href={item.href}
-                className="text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-50"
-              >
-                {item.label}
-              </Link>
+              <NavLink href={item.href} label={item.label} />
             </li>
           ))}
         </ul>
