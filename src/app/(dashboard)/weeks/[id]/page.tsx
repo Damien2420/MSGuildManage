@@ -1,3 +1,12 @@
+import { Badge } from "@/components/ui/badge";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { mockMembers, mockRecords, mockWeeks } from "@/lib/mock-data";
 import { notFound } from "next/navigation";
 
@@ -18,32 +27,33 @@ export default async function WeekRecordDetailsPage({ params }: PageProps<'/week
       <h1 className="text-2xl font-semibold">
         週次詳細紀錄 - {foundWeek.startDate.toLocaleDateString("zh-TW")} 當週
       </h1>
-      <table className="mt-6 w-full max-w-md text-left text-sm">
-        <thead className="border-b border-zinc-200 dark:border-zinc-800">
-          <tr>
-            <th className="py-2 font-medium">成員</th>
-            <th className="py-2 font-medium">分數</th>
-          </tr>
-        </thead>
-        <tbody>
+      <Table className="mt-6 max-w-md">
+        <TableHeader>
+          <TableRow>
+            <TableHead>成員</TableHead>
+            <TableHead>分數</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
           {mockMembers.map((member) => {
             // 找出這位成員在這一週的紀錄；與成員詳細頁相反，這裡是固定週次、逐一跑每位成員
             const record = mockRecords.find(
               (item) => item.memberId === member.id && item.weekId === foundWeek.id,
             );
             return (
-              <tr key={member.id} className="border-b border-zinc-100 dark:border-zinc-900">
-                <td className={member.isActive ? "py-2" : "py-2 text-zinc-400"}>
-                  {member.name}
-                  {!member.isActive && "（已離開）"}
-                </td>
-                {/* 用 ?? 而非 ||，0 分才會正確顯示為 0 */}
-                <td className="py-2">{record?.score ?? "沒有紀錄"}</td>
-              </tr>
+              <TableRow key={member.id}>
+                <TableCell className={member.isActive ? undefined : "text-muted-foreground"}>
+                  <span className="flex items-center gap-2">
+                    {member.name}
+                    {!member.isActive && <Badge variant="secondary">已離開</Badge>}
+                  </span>
+                </TableCell>
+                <TableCell>{record?.score ?? "沒有紀錄"}</TableCell>
+              </TableRow>
             );
           })}
-        </tbody>
-      </table>
+        </TableBody>
+      </Table>
     </>
   );
 }

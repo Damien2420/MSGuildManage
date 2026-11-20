@@ -1,4 +1,12 @@
 import { notFound } from "next/navigation";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { mockMembers, mockRecords, mockWeeks } from "@/lib/mock-data";
 
 /**
@@ -16,28 +24,28 @@ export default async function MemberDetailsPage({ params }: PageProps<"/members/
   return (
     <>
       <h1 className="text-2xl font-semibold">成員詳細 - {foundMember.name}</h1>
-      <table className="mt-6 w-full max-w-md text-left text-sm">
-        <thead className="border-b border-zinc-200 dark:border-zinc-800">
-          <tr>
-            <th className="py-2 font-medium">週次起始日</th>
-            <th className="py-2 font-medium">分數</th>
-          </tr>
-        </thead>
-        <tbody>
+      <Table className="mt-6 max-w-md">
+        <TableHeader>
+          <TableRow>
+            <TableHead>週次起始日</TableHead>
+            <TableHead>分數</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
           {mockWeeks.map((week) => {
             // 找出這位成員在這一週的紀錄；找不到代表他沒出現在該週截圖中
             const record = mockRecords.find(
               (item) => item.memberId === foundMember.id && item.weekId === week.id,
             );
             return (
-              <tr key={week.id} className="border-b border-zinc-100 dark:border-zinc-900">
-                <td className="py-2">{week.startDate.toLocaleDateString("zh-TW")}</td>
-                <td className="py-2">{record ? record.score : "沒有紀錄"}</td>
-              </tr>
+              <TableRow key={week.id}>
+                <TableCell>{week.startDate.toLocaleDateString("zh-TW")}</TableCell>
+                <TableCell>{record ? record.score : "沒有紀錄"}</TableCell>
+              </TableRow>
             );
           })}
-        </tbody>
-      </table>
+        </TableBody>
+      </Table>
     </>
   );
 }
