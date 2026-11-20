@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:17
+    container_name: postgreDB
+    environment:
+      POSTGRES_DB: guild_management
+      POSTGRES_USER: guildAdmin
+      POSTGRES_PASSWORD: guildPassw0rd
+    volumes:
+      - postgreDB:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+
+volumes:
+  postgreDB:
