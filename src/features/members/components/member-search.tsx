@@ -2,10 +2,10 @@
 
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { MockMember } from "@/lib/mock-data";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import type { Member } from "@/generated/prisma/client";
 
 /**
  * 成員搜尋與列表，依輸入的關鍵字即時篩選成員名稱（不分大小寫、包含即符合）
@@ -13,15 +13,12 @@ import { useEffect, useRef, useState } from "react";
  * @param props.initialKeyword 從網址 query 參數讀出的初始關鍵字，沒有時為空字串
  * @returns 搜尋輸入框與篩選後的成員卡片列表，沒有符合的成員時顯示提示文字
  */
-export function MemberSearch({ members, initialKeyword }: { members:MockMember[], initialKeyword:string }) {
+export function MemberSearch({ members, initialKeyword }: { members:Member[], initialKeyword:string }) {
     const debounceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     const [searchKeyword, setSearchKeyword] = useState(initialKeyword);
     const router = useRouter();
     const pathname = usePathname();
-
-    const lowercaseKeyword = searchKeyword.toLowerCase();
-    const filteredMembers = members.filter((member) => member.name.toLowerCase().includes(lowercaseKeyword))
 
     function handleSearch(event: React.ChangeEvent<HTMLInputElement>) {
         const keyword = event.target.value;
@@ -63,11 +60,11 @@ export function MemberSearch({ members, initialKeyword }: { members:MockMember[]
                 aria-label="搜尋成員名稱"
                 className="mt-6"
             />
-            { filteredMembers.length === 0 ? 
+            { members.length === 0 ? 
               (<p className="mt-6 text-muted-foreground">找不到符合的成員</p>) : 
                 /* 手機一欄、中型螢幕兩欄、大螢幕三欄 */
               (<ul className="mt-6 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-                {filteredMembers.map(member => (
+                {members.map(member => (
                     <li key={member.id}>
                         {/* 整張卡片都是連結，點擊範圍比只有文字大，手機上比較好點 */}
                         <Link

@@ -7,7 +7,8 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { mockMembers, mockRecords, mockWeeks } from "@/lib/mock-data";
+import { getMemberWithRecords } from "@/features/members/queries";
+import { getWeeks } from "@/features/weeks/queries";
 
 /**
  * 成員詳細頁
@@ -16,8 +17,15 @@ import { mockMembers, mockRecords, mockWeeks } from "@/lib/mock-data";
 export default async function MemberDetailsPage({ params }: PageProps<"/members/[id]">) {
   const { id } = await params;
   const memberId = Number(id);
-  const foundMember = mockMembers.find(member => member.id === memberId);
-  if(!foundMember) {
+  if(!Number.isInteger(memberId)) {
+    return notFound();
+  }
+
+  const [foundMember, weeks] = await Promise.all([
+    getMemberWithRecords(memberId),
+    getWeeks()
+  ]);
+  if (!foundMember) {
     return notFound();
   }
 
@@ -32,10 +40,10 @@ export default async function MemberDetailsPage({ params }: PageProps<"/members/
           </TableRow>
         </TableHeader>
         <TableBody>
-          {mockWeeks.map((week) => {
+          {weeks.map((week) => {
             // 找出這位成員在這一週的紀錄；找不到代表他沒出現在該週截圖中
-            const record = mockRecords.find(
-              (item) => item.memberId === foundMember.id && item.weekId === week.id,
+            const record = foundMember.activityRecords.find(
+              (record) => record.weekId === week.id,
             );
             return (
               <TableRow key={week.id}>
