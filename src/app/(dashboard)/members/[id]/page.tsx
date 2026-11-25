@@ -9,6 +9,7 @@ import {
 } from "@/components/ui/table";
 import { getMemberWithRecords } from "@/features/members/queries";
 import { getWeeks } from "@/features/weeks/queries";
+import { formatWeekLabel } from "@/features/weeks/week";
 
 /**
  * 成員詳細頁
@@ -47,7 +48,7 @@ export default async function MemberDetailsPage({ params }: PageProps<"/members/
             );
             return (
               <TableRow key={week.id}>
-                <TableCell>{week.startDate.toLocaleDateString("zh-TW")}</TableCell>
+                <TableCell>{formatWeekLabel(week.startDate)}</TableCell>
                 <TableCell>{record ? record.score : "沒有紀錄"}</TableCell>
               </TableRow>
             );

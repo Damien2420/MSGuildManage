@@ -8,6 +8,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { getWeekWithRecords } from "@/features/weeks/queries";
+import { formatWeekLabel } from "@/features/weeks/week";
 import { notFound } from "next/navigation";
 
 /**
@@ -29,7 +30,7 @@ export default async function WeekRecordDetailsPage({ params }: PageProps<'/week
   return (
     <>
       <h1 className="text-2xl font-semibold">
-        週次詳細紀錄 - {foundWeek.startDate.toLocaleDateString("zh-TW")} 當週
+        週次詳細紀錄 - {formatWeekLabel(foundWeek.startDate)}
       </h1>
       <Table className="mt-6 max-w-md">
         <TableHeader>
