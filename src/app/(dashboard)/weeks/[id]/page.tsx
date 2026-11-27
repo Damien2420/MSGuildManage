@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import {
   Table,
   TableBody,
@@ -9,6 +8,7 @@ import {
 } from "@/components/ui/table";
 import { getWeekWithRecords } from "@/features/weeks/queries";
 import { formatWeekLabel } from "@/features/weeks/week";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 /**
@@ -41,14 +41,17 @@ export default async function WeekRecordDetailsPage({ params }: PageProps<'/week
         </TableHeader>
         <TableBody>
           {foundWeek.activityRecords.map((record) => {
-            const member = record.member;
             return (
               <TableRow key={record.id}>
-                <TableCell className={member.isActive ? undefined : "text-muted-foreground"}>
-                  <span className="flex items-center gap-2">
-                    {member.name}
-                    {!member.isActive && <Badge variant="secondary">已離開</Badge>}
-                  </span>
+                <TableCell>
+                  {/* 成員被刪除後 memberId 為 null，只顯示名字快照，不連結 */}
+                  {record.memberId !== null ? (
+                    <Link href={`/members/${record.memberId}`} className="hover:underline">
+                      {record.memberName}
+                    </Link>
+                  ) : (
+                    record.memberName
+                  )}
                 </TableCell>
                 <TableCell>{record.score}</TableCell>
               </TableRow>

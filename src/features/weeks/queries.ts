@@ -13,13 +13,14 @@ export async function getWeeks() {
 }
 
 /**
- * 查詢單一週次與該週的所有活動紀錄（含紀錄所屬的成員）。
+ * 查詢單一週次與該週的所有活動紀錄，依分數由高到低排序。
+ * 紀錄以自身的 `memberName` 快照顯示名字，不載入關聯的成員；成員被刪除後 `memberId` 為 null。
  * @param id 週次 id
- * @returns 含 `activityRecords`（每筆含 `member`）的週次；找不到時回傳 null
+ * @returns 含 `activityRecords`（每筆含 `memberId`、`memberName`）的週次；找不到時回傳 null
  */
 export async function getWeekWithRecords(id: number) {
     return db.week.findUnique({
         where: { id },
-        include: { activityRecords: { include: { member: true }, orderBy: { score: "desc" }}},
+        include: { activityRecords: { orderBy: { score: "desc" }}},
     });
 }

@@ -4,14 +4,14 @@ import { db } from "../src/lib/database"
 /**
  * 假成員資料
  * - Aria：11 月才加入，用來測試「新成員不該被算成長期沒打」
- * - Ghost：已離開公會（isActive 為 false），分析時應排除
+ * - Ghost：建立紀錄後會被刪除，用來示範成員刪除後紀錄仍保留（memberId 變成 null，memberName 保留）
  */
 const mockMembers = [
-    { name: 'Sky', isActive: true, createdAt: new Date('2026-10-01') },
-    { name: 'Moonlight', isActive: true, createdAt: new Date('2026-10-01') },
-    { name: 'Kuro', isActive: true, createdAt: new Date('2026-10-01') },
-    { name: 'Aria', isActive: true, createdAt: new Date('2026-11-03') },
-    { name: 'Ghost', isActive: false, createdAt: new Date('2026-10-01') },
+    { name: 'Sky', createdAt: new Date('2026-10-01') },
+    { name: 'Moonlight', createdAt: new Date('2026-10-01') },
+    { name: 'Kuro', createdAt: new Date('2026-10-01') },
+    { name: 'Aria', createdAt: new Date('2026-11-03') },
+    { name: 'Ghost', createdAt: new Date('2026-10-01') },
 ];
 
 /** 假週次資料，startDate 皆為週四 */
@@ -73,6 +73,7 @@ async function main() {
         const score = record.score;
         return {
             memberId,
+            memberName: record.memberName,
             weekId,
             score
         }
@@ -80,6 +81,10 @@ async function main() {
 
     await db.activityRecord.createMany({
         data: activityRecordsData
+    });
+
+    await db.member.delete({
+        where: {name: "Ghost"}
     });
 };
 

@@ -1,9 +1,8 @@
 "use client"
 
-import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Member } from "@/generated/prisma/client";
 
@@ -19,6 +18,7 @@ export function MemberSearch({ members, initialKeyword }: { members:Member[], in
     const [searchKeyword, setSearchKeyword] = useState(initialKeyword);
     const router = useRouter();
     const pathname = usePathname();
+    const searchParams = useSearchParams();
 
     function handleSearch(event: React.ChangeEvent<HTMLInputElement>) {
         const keyword = event.target.value;
@@ -31,12 +31,13 @@ export function MemberSearch({ members, initialKeyword }: { members:Member[], in
 
         // 設定計時器
         debounceTimerRef.current = setTimeout(() => {
-            // 設定 searchParams
-            const searchParams = new URLSearchParams();
+            const urlSearchParams = new URLSearchParams(searchParams);
             if(keyword) {
-                searchParams.set("query", keyword);
+                urlSearchParams.set("query", keyword);
+            } else {
+                urlSearchParams.delete("query");
             }
-            const queryString = searchParams.toString();
+            const queryString = urlSearchParams.toString();
 
             router.replace(queryString ? `${pathname}?${queryString}` : pathname, { scroll: false });
         }, 300);
@@ -71,11 +72,9 @@ export function MemberSearch({ members, initialKeyword }: { members:Member[], in
                             href={`/members/${member.id}`}
                             className="flex items-center justify-between rounded-lg border px-4 py-3 hover:bg-muted"
                         >
-                            {/* 已離開的成員以灰色顯示 */}
-                            <span className={member.isActive ? "font-medium" : "font-medium text-muted-foreground"}>
+                            <span className="font-medium">
                                 {member.name}
                             </span>
-                            {!member.isActive && <Badge variant="secondary">已離開</Badge>}
                         </Link>
                     </li>
                 ))}

@@ -10,13 +10,11 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-
 }
 
 model Member {
   id              Int              @id @default(autoincrement())
   name            String           @unique
-  isActive        Boolean          @default(true)
   createdAt       DateTime         @default(now())
   activityRecords ActivityRecord[]
 }
@@ -29,12 +27,13 @@ model Week {
 }
 
 model ActivityRecord {
-  id       Int    @id @default(autoincrement())
-  memberId Int
-  weekId   Int
-  score    Int
-  member   Member @relation(fields: [memberId], references: [id], onDelete: Restrict)
-  week     Week   @relation(fields: [weekId], references: [id], onDelete: Cascade)
+  id         Int     @id @default(autoincrement())
+  memberId   Int?
+  memberName String
+  weekId     Int
+  score      Int
+  member     Member? @relation(fields: [memberId], references: [id], onDelete: SetNull)
+  week       Week    @relation(fields: [weekId], references: [id], onDelete: Cascade)
 
   @@unique([memberId, weekId])
   @@index([weekId])

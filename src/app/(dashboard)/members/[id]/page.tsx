@@ -10,6 +10,9 @@ import {
 import { getMemberWithRecords } from "@/features/members/queries";
 import { getWeeks } from "@/features/weeks/queries";
 import { formatWeekLabel } from "@/features/weeks/week";
+import { MemberForm } from "@/features/members/components/member-form";
+import { updateMember } from "@/features/members/actions";
+import { DeleteMemberButton } from "@/features/members/components/delete-member-button";
 
 /**
  * 成員詳細頁
@@ -30,9 +33,15 @@ export default async function MemberDetailsPage({ params }: PageProps<"/members/
     return notFound();
   }
 
+  const updateMemberWithId = updateMember.bind(null, memberId);
+
   return (
     <>
-      <h1 className="text-2xl font-semibold">成員詳細 - {foundMember.name}</h1>
+      <div className="flex items-center gap-2">
+        <h1 className="text-2xl font-semibold">成員詳細 - {foundMember.name}</h1>
+        <DeleteMemberButton memberId={foundMember.id} memberName={foundMember.name} />
+      </div>
+      <MemberForm action={updateMemberWithId} defaultName={foundMember.name} submitLabel="更新名稱" />
       <Table className="mt-6 max-w-md">
         <TableHeader>
           <TableRow>
