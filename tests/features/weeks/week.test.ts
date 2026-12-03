@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { getWeekStart, formatWeekLabel } from "@/features/weeks/week";
+import { getWeekStart, formatWeekLabel, getSelectableWeekStarts } from "@/features/weeks/week";
 
 describe("getWeekStart", () => {
     it("週一回傳同週週四", () => {
@@ -22,5 +22,19 @@ describe("getWeekStart", () => {
 describe("formatWeekLabel", () => {
     it("顯示週四到下週三", () => {
         expect(formatWeekLabel(new Date("2026-11-12T00:00:00Z"))).toBe("2026-11-12 ~ 2026-11-18");
+    });
+});
+
+describe("getSelectableWeekStarts", () => {
+    it("一般情況", () => {
+        const weeks = getSelectableWeekStarts(new Date("2026-12-01"));
+        const weeksInISOString = weeks.map((date) => date.toISOString().slice(0, 10));
+        expect(weeksInISOString).toEqual(["2026-11-26", "2026-11-19"]);
+    });
+
+    it("跨年", () => {
+        const weeks = getSelectableWeekStarts(new Date("2027-01-05"));
+        const weeksInISOString = weeks.map((date) => date.toISOString().slice(0, 10));
+        expect(weeksInISOString).toEqual(["2026-12-31", "2026-12-24"]);
     });
 });

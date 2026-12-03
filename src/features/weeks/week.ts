@@ -24,6 +24,18 @@ export function getWeekStart(date: Date): Date {
 }
 
 /**
+ * 上傳時可以選擇的週次：本週與上週。
+ *
+ * @param now 目前時間
+ * @returns 兩個週四 UTC 00:00，第一個是本週、第二個是上週
+ */
+export function getSelectableWeekStarts(now: Date): Date[] {
+  const thisWeekStartDay = getWeekStart(now);
+  const lastWeekStartDay = new Date(thisWeekStartDay.getTime() - 7 * DAY_MS);
+  return [thisWeekStartDay, lastWeekStartDay];
+}
+
+/**
  * 產生週次的顯示文字，範圍為週四到下週三。
  *
  * @param weekStart 週次起始日（UTC 00:00 的週四）

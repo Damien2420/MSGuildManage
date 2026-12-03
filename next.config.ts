@@ -10,6 +10,12 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  // 限定上傳截圖最多15張，每張最大2MB左右，大約最多30MB，低於 Cloud Run 的上限 32MiB
+  experimental: {
+    serverActions: {
+      bodySizeLimit: "31mb",
+    },
+  },
 };
 
 export default nextConfig;
